@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chama Lite - Neo Vanilla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
+  <body>
+    <div class="neo-container">
+      <header class="neo-card top-bar">
+        <div class="brand">
+          <div class="logo-box"><i class="ph-fill ph-piggy-bank"></i></div>
+          <div>
+            <h1>Chama Lite</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="exportDataBtn" class="btn ghost-btn">
+            <i class="ph-bold ph-export"></i>
+            <span>Export JSON</span>
+          </button>
+          <label class="btn ghost-btn file-input">
+            <input type="file" id="importDataInput" accept="application/json" />
+            <span>
+              <i class="ph-bold ph-download-simple"></i>
+              Import JSON
+            </span>
+          </label>
+          <button id="openChamaFormBtn" class="btn primary-btn">
+            <i class="ph-bold ph-plus"></i>
+            <span>New Chama</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="alertBar" class="alert-banner" hidden>
+        <div class="alert-content">
+          <i class="ph-bold ph-megaphone-simple"></i>
+          <span id="alertMessage">ATTENTION: WEEKLY CONTRIBUTION PENDING</span>
+        </div>
+        <button id="dismissAlert" class="alert-close" aria-label="Dismiss alert">&times;</button>
+      </section>
+
+      <main class="dashboard">
+        <section id="view-chama-list" aria-label="Chama list" class="neo-card content-card">
+          <div class="view-header">
+            <div>
+              <h2>My Chamas</h2>
+              <p class="hint">Create a chama to begin tracking contributions and loans.</p>
+            </div>
+            <button id="openChamaFormBtnList" class="btn primary-btn secondary-action">
+              <i class="ph-bold ph-plus"></i>
+              <span>New Chama</span>
+            </button>
+          </div>
+          <div id="chamaList" class="card-grid"></div>
+        </section>
+
+        <section id="view-dashboard" aria-label="Chama dashboard" class="neo-card content-card" hidden>
+          <div class="dashboard-header">
+            <button id="backToList" class="btn ghost-btn"><i class="ph ph-arrow-left"></i>Back to list</button>
+          <div class="dashboard-title highlight-title">
+            <h2 id="dashboardChamaName">Chama Name</h2>
+            <p id="dashboardChamaDescription" class="muted"></p>
+            <p id="dashboardChamaFrequency" class="muted small"></p>
+          </div>
+            <div class="dashboard-actions">
+              <button id="editChamaBtn" class="btn outline-btn"><i class="ph ph-note-pencil"></i>Edit Details</button>
+            </div>
+          </div>
+
+          <div id="chamaSummary" class="summary-grid stats-grid"></div>
+
+          <nav class="dashboard-tabs tabs" role="tablist">
+            <button class="tab active" data-tab="members" role="tab">Members</button>
+            <button class="tab" data-tab="contributions" role="tab">Contributions</button>
+            <button class="tab" data-tab="loans" role="tab">Loans</button>
+            <button class="tab" data-tab="reports" role="tab">Reports</button>
+          </nav>
+
+          <section id="tab-members" class="tab-panel" data-tab-panel="members"></section>
+          <section id="tab-contributions" class="tab-panel hidden" data-tab-panel="contributions"></section>
+          <section id="tab-loans" class="tab-panel hidden" data-tab-panel="loans"></section>
+          <section id="tab-reports" class="tab-panel hidden" data-tab-panel="reports"></section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="chamaFormDialog">
+      <form id="chamaForm">
+        <header>
+          <h3 id="chamaFormTitle">Create Chama</h3>
+        </header>
+        <input type="hidden" id="chamaIdInput" name="chamaId" />
+        <label>
+          <span>Chama name *</span>
+          <input type="text" id="chamaNameInput" name="name" required />
+        </label>
+        <label>
+          <span>Description</span>
+          <textarea id="chamaDescriptionInput" name="description" rows="3"></textarea>
+        </label>
+        <label>
+          <span>Contribution frequency</span>
+          <input type="text" id="chamaFrequencyInput" name="frequency" placeholder="Weekly, Monthly..." />
+        </label>
+        <p id="chamaFormError" class="form-error" hidden></p>
+        <div class="form-actions">
+          <button type="button" id="cancelChamaForm" class="btn ghost-btn">Cancel</button>
+          <button type="submit" class="btn primary-btn">Save Chama</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirmDialog">
+      <div class="confirm-content">
+        <p id="confirmMessage">Are you sure?</p>
+        <div class="form-actions">
+          <button type="button" id="confirmCancel" class="btn ghost-btn">Cancel</button>
+          <button type="button" id="confirmOk" class="btn danger-btn">Yes, continue</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="scripts/app.js"></script>
+  </body>
+</html>
+
+
+
+
